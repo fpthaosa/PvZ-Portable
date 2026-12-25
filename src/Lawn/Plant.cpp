@@ -2855,6 +2855,7 @@ void Plant::UpdateReanim()
 
 void Plant::Update()
 {
+	if (mStateCountdown > 1) mStateCountdown = 1;
 	bool doUpdate = false;
 	if (IsOnBoard() && mApp->mGameScene == GameScenes::SCENE_LEVEL_INTRO && mApp->IsWallnutBowlingLevel())
 		doUpdate = true;
