@@ -4974,6 +4974,7 @@ const PlantDefinition& GetPlantDefinition(SeedType theSeedType)
 
 int Plant::GetCost(SeedType theSeedType, SeedType theImitaterType)
 {
+	return 0;
 	if (gLawnApp->mGameMode == GameMode::GAMEMODE_CHALLENGE_BEGHOULED || gLawnApp->mGameMode == GameMode::GAMEMODE_CHALLENGE_BEGHOULED_TWIST)
 	{
 		if (theSeedType == SeedType::SEED_REPEATER)
