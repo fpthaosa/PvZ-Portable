@@ -5062,6 +5062,7 @@ std::string Plant::GetToolTip(SeedType theSeedType)
 
 int Plant::GetRefreshTime(SeedType theSeedType, SeedType theImitaterType)
 {
+	return 0;
 	if (Challenge::IsZombieSeedType(theSeedType))
 	{
 		return 0;
