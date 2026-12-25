@@ -3872,7 +3872,10 @@ void Board::MouseDownWithPlant(int x, int y, int theClickCount)
 	}
 	else if (mCursorObject->mCursorType == CursorType::CURSOR_TYPE_PLANT_FROM_BANK)
 	{
-		Plant* aPlant = AddPlant(aGridX, aGridY, mCursorObject->mType, mCursorObject->mImitaterType);
+		int aMaxRow = StageHas6Rows() ? 6 : 5;
+		for (int aRow = 0; aRow < aMaxRow; aRow++)
+			{
+		Plant* aPlant = AddPlant(aGridX, aRow, mCursorObject->mType, mCursorObject->mImitaterType);
 		if (aIsAwake)
 		{
 			aPlant->SetSleeping(false);
@@ -3881,7 +3884,7 @@ void Board::MouseDownWithPlant(int x, int y, int theClickCount)
 		{
 			aPlant->mWakeUpCounter = aWakeUpCounter;
 		}
-
+			}
 		mSeedBank->mSeedPackets[mCursorObject->mSeedBankIndex].WasPlanted();
 	}
 	else
