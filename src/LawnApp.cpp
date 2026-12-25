@@ -123,12 +123,12 @@ LawnApp::LawnApp()
 	mResourceManager = std::make_unique<PvzpResourceManager>(this);
 
 	mBoard = nullptr;
-	mMustacheMode = false;
-	mSuperMowerMode = false;
-	mFutureMode = false;
-	mPinataMode = false;
-	mDanceMode = false;
-	mDaisyMode = false;
+	mMustacheMode = true;
+	mSuperMowerMode = true;
+	mFutureMode = true;
+	mPinataMode = true;
+	mDanceMode = true;
+	mDaisyMode = true;
 	mSukhbirMode = false;
 	mGameScene = GameScenes::SCENE_LOADING;
 	mCloseRequest = false;
