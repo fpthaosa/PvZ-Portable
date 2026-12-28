@@ -3876,7 +3876,7 @@ void Board::MouseDownWithPlant(int x, int y, int theClickCount)
 		int aMaxRow = StageHas6Rows() ? 6 : 5;
 		for (int aRow = 0; aRow < aMaxRow; aRow++)
 			{
-		Plant* aPlant = AddPlant(aGridX, aRow, mCursorObject->mType, mCursorObject->mImitaterType);
+		Plant* aPlant = NewPlant(aGridX, aRow, mCursorObject->mType, mCursorObject->mImitaterType);
 		if (aIsAwake)
 		{
 			aPlant->SetSleeping(false);
