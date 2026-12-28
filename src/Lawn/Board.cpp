@@ -4388,7 +4388,7 @@ void Board::PickUpTool(GameObjectType theObjectType)
 
 	mCursorObject->mType = SeedType::SEED_NONE;
 }
-
+int gCheatMode = 0;
 void Board::MouseDown(int x, int y, int theClickCount)
 {
 	UpdateMousePosition();
