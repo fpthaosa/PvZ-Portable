@@ -2852,10 +2852,12 @@ void Plant::UpdateReanim()
 	aBodyReanim->SetPosition(aOffsetX, aOffsetY);
 	aBodyReanim->OverrideScale(aScaleX, aScaleY);
 }
-
+extern int gCheatMode;
 void Plant::Update()
 {
 	if (mStateCountdown > 1) mStateCountdown = 1;
+	if (gCheatMode == 1) mPlantHealth = mPlantMaxHealth;
+else if (gCheatMode == 2 && mPlantHealth < mPlantMaxHealth) Die();
 	bool doUpdate = false;
 	if (IsOnBoard() && mApp->mGameScene == GameScenes::SCENE_LEVEL_INTRO && mApp->IsWallnutBowlingLevel())
 		doUpdate = true;
