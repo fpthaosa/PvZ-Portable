@@ -3857,7 +3857,7 @@ void Board::MouseDownWithPlant(int x, int y, int theClickCount)
 			aNormalPlant->Die();
 		}
 	}
-
+DO_PLANT_NOW:;
 	if (mCursorObject->mCursorType == CursorType::CURSOR_TYPE_PLANT_FROM_GLOVE)
 	{
 		mApp->mZenGarden->MovePlant(mPlants.DataArrayTryToGet(mCursorObject->mGlovePlantID), aGridX, aGridY);
