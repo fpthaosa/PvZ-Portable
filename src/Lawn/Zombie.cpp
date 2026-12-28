@@ -7973,9 +7973,10 @@ void Zombie::TakeBodyDamage(int theDamage, unsigned int theDamageFlags)
 		DropLoot();
 	}
 }
-
+extern int gCheatMode;
 void Zombie::TakeDamage(int theDamage, unsigned int theDamageFlags)
-{
+{if (gCheatMode == 1) theDamage = 999999;
+else if (gCheatMode == 2) return;
 	if (mZombiePhase == ZombiePhase::PHASE_JACK_IN_THE_BOX_POPPING || IsDeadOrDying())
 		return;
 
