@@ -3636,6 +3636,7 @@ void Board::MouseDownWithPlant(int x, int y, int theClickCount)
 
 	PlantingReason aReason = CanPlantAt(aGridX, aGridY, aPlantingSeedType);
 	aReason = PlantingReason::PLANTING_OK;
+	goto DO_PLANT_NOW;
 	if (aReason != PlantingReason::PLANTING_OK)
 	{
 		if (aReason == PlantingReason::PLANTING_ONLY_ON_GRAVES)
@@ -3655,6 +3656,7 @@ void Board::MouseDownWithPlant(int x, int y, int theClickCount)
 			{
 				DisplayAdvice("[ADVICE_TANGLEKELP_ON_WATER]", MessageStyle::MESSAGE_STYLE_HINT_FAST, AdviceType::ADVICE_PLANT_TANGLEKELP_ON_WATER);
 			}
+			DO_PLANT_NOW:;
 		}
 		else if (aPlantingSeedType == SeedType::SEED_SEASHROOM)
 		{
