@@ -162,6 +162,7 @@ void SeedPacket::SetActivate(bool theActive)
 
 void SeedPacket::Update()
 {
+	mRefreshing = false;
 	if (mApp->mGameScene != GameScenes::SCENE_PLAYING || mPacketType == SeedType::SEED_NONE)
 	{
 		return;
