@@ -3635,6 +3635,7 @@ void Board::MouseDownWithPlant(int x, int y, int theClickCount)
 	}
 
 	PlantingReason aReason = CanPlantAt(aGridX, aGridY, aPlantingSeedType);
+	aReason = PlantingReason::PLANTING_OK;
 	if (aReason != PlantingReason::PLANTING_OK)
 	{
 		if (aReason == PlantingReason::PLANTING_ONLY_ON_GRAVES)
