@@ -776,7 +776,7 @@ void SeedPacket::MouseDown([[maybe_unused]] int x, [[maybe_unused]] int y, [[may
 			return;
 		}
 
-		if (!mBoard->PlantingRequirementsMet(aUseSeedType))
+		if (false)
 		{
 			mApp->PlaySample(SOUND_BUZZER);
 			switch (aUseSeedType)
