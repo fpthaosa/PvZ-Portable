@@ -877,6 +877,7 @@ void StoreScreen::KeyDown(KeyCode theKey)
 
 int StoreScreen::GetItemCost(StoreItem theStoreItem)
 {
+	return 0;
 	if (theStoreItem == STORE_ITEM_BONUS_LAWN_MOWER)    return gLawnApp->mPlayerInfo->mPurchases[STORE_ITEM_BONUS_LAWN_MOWER] ? 500 : 200;
 	switch (theStoreItem)
 	{
