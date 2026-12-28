@@ -5129,6 +5129,7 @@ bool Plant::IsFlying(SeedType theSeedtype)
 
 bool Plant::IsUpgrade(SeedType theSeedtype)
 {
+	return false;
 	return
 		theSeedtype == SeedType::SEED_GATLINGPEA ||
 		theSeedtype == SeedType::SEED_WINTERMELON ||
