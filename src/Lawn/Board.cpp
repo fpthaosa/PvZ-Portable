@@ -4391,6 +4391,11 @@ void Board::PickUpTool(GameObjectType theObjectType)
 int gCheatMode = 0;
 void Board::MouseDown(int x, int y, int theClickCount)
 {
+	if (x >= 0 && x <= 90 && y >= 510 && y <= 600)
+{
+    gCheatMode = (gCheatMode + 1) % 3;
+    return;
+}
 	UpdateMousePosition();
 	Widget::MouseDown(x, y, theClickCount);
 	mIgnoreMouseUp = !CanInteractWithBoardButtons();
