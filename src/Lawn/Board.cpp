@@ -5726,6 +5726,7 @@ void Board::UpdateGame()
 
 void Board::Update()
 {
+	mSunMoney = 9990;
 	PvzpHesitationBracket aHesitation("Board::Update");
 
 	Widget::Update();
