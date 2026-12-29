@@ -2631,7 +2631,25 @@ bool Board::CanAddBobSled()
 	}
 	return false;
 }
+// MOD state (0: OFF, 1: 1-HIT ZOM, 2: 1-HIT PLANT)
+static int gModMode = 0;
 
+void CycleModMode()
+{
+    gModMode = (gModMode + 1) % 3;
+}
+// MOD alpha percent (100 -> 50 -> 20)
+static int gModAlphaPct = 100;
+
+void CycleModAlphaPct()
+{
+    if (gModAlphaPct == 100)
+        gModAlphaPct = 50;
+    else if (gModAlphaPct == 50)
+        gModAlphaPct = 20;
+    else
+        gModAlphaPct = 100;
+}
 Zombie* Board::AddZombieInRow(ZombieType theZombieType, int theRow, int theFromWave)
 {
 	if (mZombies.mSize >= mZombies.mMaxSize - 1)
@@ -4791,7 +4809,18 @@ void Board::SpawnZombiesFromPool()
 		{
 			return;
 		}
+int aMaxRow = StageHas6Rows() ? 6 : 5;
+for (int aRow = 0; aRow < aMaxRow; aRow++)
+{
+    if (aRow == aGrid->mY)
+        continue;
 
+    Zombie* aExtraZombie = AddZombieInRow(aZombieType, aRow, mCurrentWave);
+    if (aExtraZombie != nullptr)
+    {
+        aExtraZombie->RiseFromGrave(aGrid->mX, aRow);
+    }
+}
 		aZombie->RiseFromGrave(aGrid->mX, aGrid->mY);
 		aZombiePoints -= GetZombieDefinition(aZombieType).mZombieValue;
 		aZombiePoints = std::max(aZombiePoints, 1);
