@@ -3886,6 +3886,7 @@ void Board::MouseDownWithPlant(int x, int y, int theClickCount)
 			aPlant->mWakeUpCounter = aWakeUpCounter;
 		}
 			}
+		mApp->PlaySample(SOUND_PLANT);
 		mSeedBank->mSeedPackets[mCursorObject->mSeedBankIndex].WasPlanted();
 	}
 	else
